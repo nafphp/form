@@ -85,3 +85,26 @@ function csrf(): Csrf
 {
     return guard()->csrf();
 }
+
+function hidden(string $key, string|int|float|bool|null $value): string
+{
+    $name = htmlspecialchars($key, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $text = htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+    return '<input type="hidden" name="' . $name . '" value="' . $text . '">';
+}
+
+function csrf_field(): string
+{
+    return hidden('_csrf', csrf()->token());
+}
+
+function checked(bool $on): string
+{
+    return $on ? ' checked' : '';
+}
+
+function selected(string|int|float|bool|null $value, string|int|float|bool|null $expected): string
+{
+    return (string) $value === (string) $expected ? ' selected' : '';
+}

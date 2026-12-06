@@ -36,9 +36,9 @@ $check = validator()->validate(['email' => $email], ['email' => 'required|email'
 $errors = $check->getErrorMessage('email') ?? [];
 ```
 
-Use `isValid()` to decide whether to perform the operation. Include a `_csrf` field generated
-by `csrf()->generate()` in mutating forms. Generate once and reuse it for multiple forms on
-a page. `memory()` reads current request input; it neither escapes nor persists a redirect.
+Use `isValid()` to decide whether to perform the operation. Use `csrf_field()` in mutating forms. It reads the current token.
+Only call `csrf()->generate()` to rotate it deliberately. Use `hidden()`, `checked()` and
+`selected()` with explicit values. `memory()` reads current request input; it neither escapes nor persists a redirect.
 Use `Naf\View\s()` for HTML. The shared validator's errors reset on each `validate()` call.
 
 ## Change it here

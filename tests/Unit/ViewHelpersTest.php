@@ -23,6 +23,20 @@ use function Naf\Form\memory_checked;
  */
 class ViewHelpersTest extends NafTestCase
 {
+    public function testExplicitFieldsEscapeAttributesAndUseCurrentToken(): void
+    {
+        self::assertSame('<input type="hidden" name="&quot;&lt;" value="&amp;&#039;">', \Naf\Form\hidden('"<', "&'"));
+        self::assertSame(' checked', \Naf\Form\checked(true));
+        self::assertSame('', \Naf\Form\checked(false));
+        self::assertSame(' selected', \Naf\Form\selected(3, '3'));
+        self::assertSame('', \Naf\Form\selected('03', 3));
+        $csrf  = \Naf\Form\csrf();
+        $first = \Naf\Form\csrf_field();
+        self::assertSame('<input type="hidden" name="_csrf" value="' . $csrf->token() . '">', $first);
+        $csrf->generate();
+        self::assertNotSame($first, \Naf\Form\csrf_field());
+    }
+
     public function testIsPostAnswersTrueForAPostRequest(): void
     {
         $this->withRequest('POST');
